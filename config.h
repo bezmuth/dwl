@@ -7,21 +7,18 @@
 static const int sloppyfocus               = 1;  /* focus follows mouse */
 static const int bypass_surface_visibility = 0;  /* 1 means idle inhibitors will disable idle tracking even if it's surface isn't visible  */
 static const unsigned int borderpx         = 1;  /* border pixel of windows */
-static const float bordercolor[]           = COLOR(0x323232ff);
-static const float focuscolor[]            = COLOR(0xffffffff);
-static const float urgentcolor[]           = COLOR(0xff0000ff);
 static const unsigned int systrayspacing   = 2; /* systray spacing */
 static const int showsystray               = 1; /* 0 means no systray */
 static const int showbar                   = 1; /* 0 means no bar */
 static const int topbar                    = 1; /* 0 means bottom bar */
-static const char *fonts[]                 = {"monospace:size=10"};
+static const char *fonts[]                 = {"Iosevka:size=12:weight=bold:"};
 static const float rootcolor[]             = COLOR(0x000000ff);
 /* This conforms to the xdg-protocol. Set the alpha to zero to restore the old behavior */
 static const float fullscreen_bg[]         = {0.1f, 0.1f, 0.1f, 1.0f}; /* You can also use glsl colors */
 static uint32_t colors[][3]                = {
 	/*               fg          bg          border    */
 	[SchemeNorm] = { 0xbbbbbbff, 0x222222ff, 0x444444ff },
-	[SchemeSel]  = { 0xeeeeeeff, 0x005577ff, 0x005577ff },
+	[SchemeSel]  = { 0x000000ff, 0xeeeeeeff, 0xeeeeeeff },
 	[SchemeUrg]  = { 0,          0,          0x770000ff },
 };
 
@@ -140,14 +137,18 @@ static const int cursor_timeout = 5;
 
 /* commands */
 static const char *termcmd[] = { "foot", "fish", NULL };
-static const char *menucmd[] = { "wmenu-run", "-f", "Iosevka Bold 15", NULL};
-static const char *dmenucmd[] = { "wmenu", NULL };
+static const char *menucmd[] = { "wmenu-run", "-f", "Iosevka Bold 12", NULL};
+static const char *dmenucmd[] = { "wmenu", "-f", "Iosevka Bold 12", NULL };
 static const char *exitcmd[] = { "bash", "/home/bezmuth/scripts/exit.sh", NULL};
 static const char *brightnessup[] = { "brightnessctl", "set", "5%+", NULL};
 static const char *brightnessdown[] = { "brightnessctl", "set", "5%-", NULL};
 static const char *mute[] = { "pactl", "set-sink-mute", "@DEFAULT_SINK@", "toggle", NULL};
 static const char *volumeup[] = { "pactl", "set-sink-volume", "@DEFAULT_SINK@", "+5%", NULL};
 static const char *volumedown[] = { "pactl", "set-sink-volume", "@DEFAULT_SINK@", "-5%", NULL};
+static const char *screenshot[] = { "bash", "/home/bezmuth/scripts/screenshot.sh", NULL};
+static const char *prevtrack[] = { "playerctl", "previous", NULL};
+static const char *playpause[] = { "playerctl", "play-pause", NULL};
+static const char *nexttrack[] = { "playerctl", "next", NULL};
 
 static const Key keys[] = {
 	/* Note that Shift changes certain key codes: c -> C, 2 -> at, etc. */
@@ -177,8 +178,8 @@ static const Key keys[] = {
 	{ MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_less,       tagmon,         {.i = WLR_DIRECTION_LEFT} },
 	{ MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_greater,    tagmon,         {.i = WLR_DIRECTION_RIGHT} },
 	TAGKEYS(          XKB_KEY_1, XKB_KEY_exclam,                     0),
-	TAGKEYS(          XKB_KEY_2, XKB_KEY_at,                         1),
-	TAGKEYS(          XKB_KEY_3, XKB_KEY_numbersign,                 2),
+	TAGKEYS(          XKB_KEY_2, XKB_KEY_quotedbl,                         1),
+	TAGKEYS(          XKB_KEY_3, XKB_KEY_sterling,                 2),
 	TAGKEYS(          XKB_KEY_4, XKB_KEY_dollar,                     3),
 	TAGKEYS(          XKB_KEY_5, XKB_KEY_percent,                    4),
 	TAGKEYS(          XKB_KEY_6, XKB_KEY_asciicircum,                5),
@@ -186,11 +187,15 @@ static const Key keys[] = {
 	TAGKEYS(          XKB_KEY_8, XKB_KEY_asterisk,                   7),
 	TAGKEYS(          XKB_KEY_9, XKB_KEY_parenleft,                  8),
 	{ MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_E,          spawn,           {.v = exitcmd} },
+	{ MODKEY,                    XKB_KEY_p,          spawn,           {.v = prevtrack} },
+	{ MODKEY,                    XKB_KEY_bracketleft,          spawn,      {.v = playpause} },
+	{ MODKEY,                    XKB_KEY_bracketright,          spawn,     {.v = nexttrack} },
 	{0,                       XKB_KEY_XF86MonBrightnessUp, spawn,          {.v = brightnessup}},
 	{0,                       XKB_KEY_XF86MonBrightnessDown, spawn,        {.v = brightnessdown}},
 	{0,                       XKB_KEY_XF86AudioMute,         spawn,        {.v = mute}},
 	{0,                       XKB_KEY_XF86AudioRaiseVolume,  spawn,        {.v = volumeup}},
 	{0,                       XKB_KEY_XF86AudioLowerVolume,  spawn,        {.v = volumedown}},
+	{0,                       XKB_KEY_Print,                 spawn,        {.v = screenshot}},
 
 	/* Ctrl-Alt-Backspace and Ctrl-Alt-Fx used to be handled by X server */
 	{ WLR_MODIFIER_CTRL|WLR_MODIFIER_ALT,XKB_KEY_Terminate_Server, quit, {0} },
